@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import create_engine, Column, Integer, String, BigInteger, DateTime, Date
+from sqlalchemy import create_engine, Column, Integer, String, BigInteger, DateTime, Date, Float
 from sqlalchemy.orm import declarative_base
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.sql import func
@@ -43,8 +43,8 @@ class MarketHistory(Base):
     item_id = Column(BigInteger, primary_key=True)
     snapshot_date = Column(Date, primary_key=True)
 
-    min_buyout = Column(float)
-    avg_buyout = Column(float)
+    min_buyout = Column(Float)
+    avg_buyout = Column(Float)
     market_cap = Column(BigInteger)
 
     quantity = Column(Integer)
