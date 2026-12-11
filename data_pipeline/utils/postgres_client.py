@@ -36,7 +36,7 @@ class PostgresClient:
                 return 0
             
             stmt = insert(self.Auction).values(auction_dict_list)
-            stmt = stmt.on_conflict_do_nothing(index_elements=['id'])
+            stmt = stmt.on_conflict_do_nothing(index_elements=['id', 'snapshot_at'])
             result = session.execute(stmt)
             session.commit()
             

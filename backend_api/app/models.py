@@ -54,7 +54,7 @@ class GoldPriceHistory(Base):
     high_price = Column(BigInteger)
     low_price = Column(BigInteger)
     close_price = Column(Float)
-    avarage_price = Column(Float)
+    average_price = Column(Float)
     volume = Column(BigInteger)
 
 class GoldMarketOpportunities(Base):

@@ -72,37 +72,3 @@ def dim_items(context: AssetExecutionContext):
     else:
         context.log.warning("Nenhum item válido retornado pela API nesta leva.")
         return Output(0)
-
-def insert_item_dimensions(self, items_dict_list):
-    session = self.Session()
-    from data_pipeline.utils.database import ItemDimension
-    
-    try:
-        if not items_dict_list:
-            return 0
-        
-        stmt = insert_item_dimensions(ItemDimension).values(items_dict_list)
-        stmt = stmt.on_conflict_do_update(
-            index_elements=['item_id'],
-            set_={
-                'name': stmt.excluded.name,
-                'quality': stmt.excluded.quality,
-                'item_class': stmt.excluded.item_class,
-                'item_subclass': stmt.excluded.item_subclass,
-                'icon_url': stmt.excluded.icon_url,
-                'last_updated': stmt.excluded.last_updated
-            }
-        )
-
-        result = session.execute(stmt)
-        session.commit()
-
-        return result.rowcount
-    
-    except Exception as e:
-        session.rollback()
-        print(f"Erro ao inserir dimensões: {e}")
-        raise e
-    finally:
-        session.close()
-

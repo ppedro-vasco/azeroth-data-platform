@@ -1,1 +1,0 @@
-# Cálculo de demanda estimada

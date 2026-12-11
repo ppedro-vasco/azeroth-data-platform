@@ -52,7 +52,10 @@ def silver_auctions(context: AssetExecutionContext, raw_auctions_path: str):
 
     df['unit_price'] = df['unit_price'].fillna(df['buyout'] / df['quantity'])
 
-    df['snapshot_date'] = datetime.date.today()
+    file_stem = raw_auctions_path.rsplit('/', 1)[-1].removesuffix('.json')
+    snapshot_at = datetime.datetime.strptime(file_stem, 'raw_auctions_%Y-%m-%dT%H%M%S')
+    df['snapshot_at'] = snapshot_at
+    df['snapshot_date'] = snapshot_at.date()
 
     final_df = df[[
         'id',
@@ -62,6 +65,7 @@ def silver_auctions(context: AssetExecutionContext, raw_auctions_path: str):
         'buyout', 
         'time_left', 
         'modifiers',
+        'snapshot_at',
         'snapshot_date'
     ]].copy()
 

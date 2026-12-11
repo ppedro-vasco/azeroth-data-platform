@@ -43,7 +43,7 @@ class PriceHistoryResponse(BaseModel):
     high_price: Optional[int] = None
     low_price: Optional[int] = None
     close_price: Optional[float] = None
-    avarage_price: Optional[float] = None
+    average_price: Optional[float] = None
     volume: Optional[int] = None
     model_config = ConfigDict(from_attributes=True)
 

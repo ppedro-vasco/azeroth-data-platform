@@ -32,8 +32,10 @@ def raw_auctions_data(context: AssetExecutionContext):
     
     minio = MinIOClient()
 
-    today = datetime.datetime.now().strftime("%Y-%m-%d")
-    file_name = f"raw_auctions_{today}.json"
+    # O horário (UTC) no nome identifica a coleta nas camadas seguintes.
+    now = datetime.datetime.now(datetime.timezone.utc)
+    today = now.strftime("%Y-%m-%d")
+    file_name = f"raw_auctions_{now:%Y-%m-%dT%H%M%S}.json"
 
     path = f"{today}/{file_name}"
 

@@ -65,10 +65,10 @@ def get_item_demand(item_id: Optional[int] = None, db: Session = Depends(get_db)
     return query.order_by(models.GoldItemDemand.snapshot_date.desc()).limit(100).all()
 
 @app.get("/analytics/concentration", response_model=List[schemas.MarketConcentrationResponse])
-def get_market_concentration(status: Optional[int] = None, db: Session = Depends(get_db)):
+def get_market_concentration(status: Optional[str] = None, db: Session = Depends(get_db)):
     query = db.query(models.GoldMarketConcentration)
     if status:
-        query = query.filter(models.GoldMarketConcentration.market_status == status)
+        query = query.filter(models.GoldMarketConcentration.market_status == status.upper())
     
     return query.order_by(models.GoldMarketConcentration.floor_concentration_pct.desc()).limit(100).all()
 

@@ -10,7 +10,9 @@ Base = declarative_base()
 class Auction(Base):
     __tablename__ = 'silver_auctions'
 
-    id = Column(BigInteger, primary_key=True)
+    # Um leilão aparece em várias coletas: a chave é leilão + coleta.
+    id = Column(BigInteger, primary_key=True, autoincrement=False)
+    snapshot_at = Column(DateTime, primary_key=True)
     
     item_id = Column(BigInteger, nullable=False)
     quantity = Column(Integer, nullable=False)

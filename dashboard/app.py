@@ -92,10 +92,10 @@ if not df.empty:
     # Métricas Rápidas (KPIs)
     col1, col2, col3 = st.columns(3)
     col1.metric("Total de Oportunidades", len(df))
-    # Exemplo: Pega o item com maior desconto (menor z-score)
-    best_opp = df.loc[df['z_score'].idxmin()]
+    # Compra: maior desconto (menor z-score). Venda: maior alta.
+    best_opp = df.loc[df['z_score'].idxmin() if rec_filter == "BUY" else df['z_score'].idxmax()]
     col2.metric("Melhor Oportunidade", best_opp['item_name'])
     col3.metric("Potencial", f"{best_opp['z_score']:.2f}σ")
     
 else:
-    st.warning("Nenhuma oportunidade encontrada com os filtros atuais (ou falha na conexão).")
+    st.warning("Nenhuma oportunidade com este filtro. A análise exige coletas em pelo menos 4 dias diferentes.")
