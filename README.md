@@ -1,5 +1,7 @@
 # Azeroth Data Platform
 
+[![testes](https://github.com/ppedro-vasco/azeroth-data-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/ppedro-vasco/azeroth-data-platform/actions/workflows/tests.yml)
+
 Pipeline de dados sobre a economia do World of Warcraft: coleta os leilões do jogo pela API da Blizzard, guarda o dado bruto, trata e deixa pronto para consulta por uma API e um dashboard.
 
 ## O problema
